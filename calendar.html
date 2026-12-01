@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FROSTOCEANCHRISTMAS.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <section class="hero blurred" id="hero">
+    <canvas class="snow-canvas" id="snowCanvas"></canvas>
+
+    <div class="bg-layer bg-default"></div>
+    <div class="bg-layer bg-day" id="bgDay"></div>
+
+    <header class="navbar">
+      <a href="calendar.html" class="logo logo-hidden" id="targetLogo">FROSTOCEAN<span>CHRISTMAS.</span></a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="calendar.html" class="active" id="navCalendar">CALENDAR</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="calendar-wrapper">
+      <div class="calendar-split" id="calendarSplit">
+        <div class="calendar-half left" id="leftHalf"></div>
+        <div class="calendar-half right" id="rightHalf"></div>
+      </div>
+    </main>
+
+    <aside class="side-progress" aria-label="Calendar progress">
+      <span class="num" id="progressDoneNum">00</span>
+      <div class="progress-track">
+        <div class="progress-missed" id="progressMissed"></div>
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <span class="num">24</span>
+    </aside>
+
+    <footer class="bottom-dots" id="bottomDots"></footer>
+  </section>
+
+  <div class="lost-banner" id="lostBanner" role="status" aria-live="polite">
+    <div class="lost-banner-sub" id="lostBannerSub">DECEMBER</div>
+    <div class="lost-banner-text">Too bad, you lost it</div>
+  </div>
+
+  <div class="lock-backdrop" id="lockBackdrop" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+    <div class="lock-card" id="lockCard">
+      <div class="lock-date-label">DECEMBER</div>
+      <div class="lock-title" id="lockTitle">DAY 1</div>
+      <input type="password" class="lock-input" id="lockInput" placeholder="ENTER PASSWORD" autocomplete="off" />
+      <div class="lock-error" id="lockError"></div>
+      <div class="lock-actions">
+        <button type="button" class="lock-btn cancel" id="lockCancel">Close</button>
+        <button type="button" class="lock-btn" id="lockSubmit">Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="intro-overlay" id="introOverlay">
+    <h1 class="welcome-line" id="welcomeLine">
+      <span class="welcome-prefix">Welcome to </span><span class="brand-flyer" id="brandFlyer">FROSTOCEAN<span>CHRISTMAS</span><span class="brand-dot">.</span></span><span class="welcome-bang">!</span>
+    </h1>
+    <div class="intro-sub" id="introSub">
+      <p class="ready-text">Ready to start?</p>
+      <button type="button" class="start-btn" id="startBtn">Start</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
