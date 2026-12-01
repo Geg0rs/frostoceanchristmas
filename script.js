@@ -33,7 +33,7 @@ const DAY_PASSWORDS = {
 };
 
 const DAY_CONTENT = {
-  1: { title: 'First Frost', message: 'The winter sea freezes over, and the first cube cracks open to reveal a narrow fissure in the ice.', note: 'December 1 · Surface Crack' },
+  1: { title: 'First Frost', message: 'The winter sea freezes over, and the first cube cracks open to reveal a narrow fissure in the ice.', note: 'Sleepy sleepy bear, in his hat sometimes hes there' },
   2: { title: 'Thin Ice', message: 'Pale blue ice shelves groan under pressure as you step onto the frozen edge of the crack.', note: 'December 2 · Frozen Shore' },
   3: { title: 'Drifting Snow', message: 'Wind-driven flurries sweep across the bay, half-hiding the dark split leading downward.', note: 'December 3 · Snow Drift' },
   4: { title: 'North Wind Chill', message: 'Sharp cold stings the air as you lower yourself past jagged walls of sea ice.', note: 'December 4 · Descent Begins' },
