@@ -12,6 +12,12 @@ const brandFlyer = document.getElementById('brandFlyer');
 const introSub = document.getElementById('introSub');
 const startBtn = document.getElementById('startBtn');
 
+const riddleTrigger = document.getElementById('riddleTrigger');
+const riddleCard = document.getElementById('riddleCard');
+const riddleDayLabel = document.getElementById('riddleDayLabel');
+const riddleText = document.getElementById('riddleText');
+const riddleTimerFill = document.getElementById('riddleTimerFill');
+
 const lostBanner = document.getElementById('lostBanner');
 const lostBannerSub = document.getElementById('lostBannerSub');
 
@@ -32,9 +38,36 @@ const DAY_PASSWORDS = {
   19: 'hoarfrost19', 20: 'icicle20', 21: 'starlight21', 22: 'aurora22', 23: 'jingle23', 24: 'eve24'
 };
 
+const DAY_RIDDLES = {
+  1: 'I pinch your nose,\nfreeze the dew, and\npaint your window\nin icy hue.',
+  2: 'A crystal block\nupon a lake,\na freezing cold that\nbones will ache.',
+  3: 'I fall from heaven,\nsoft and white,\na silent blanket\nin the night.',
+  4: 'A biting touch that\nmakes you shiver,\na breath of frost\nupon the river.',
+  5: 'A massive, ancient\nriver of ice,\nmoving so slow it\nfreezes twice.',
+  6: 'A sudden flurry\nof swirling snow,\na brief white dance\nbefore I go.',
+  7: 'A needle points to\nmy frozen domain,\nwhere icy starlight\nand shadows reign.',
+  8: 'High at the crown\nof the spinning Earth,\na world of ice that\ngave me birth.',
+  9: 'Clear as a gem,\nI am born of the cold,\na fractal of water\nfor winter to hold.',
+  10: 'Evergreen needles\nin snowy grace,\nI keep my scent in\na freezing place.',
+  11: 'A glowing spark in\nthe hearth so deep,\nthat keeps the winter\nmemories asleep.',
+  12: 'What lies far below\nwhere the cold is profound,\na dark, freezing\ndistance in ocean or sky?',
+  13: 'Rising and falling with\nthe pale moon\'s hand,\nI crash frozen waves\non icy sand.',
+  14: 'A gentle wind,\na freezing sigh,\nthat stirs the bare\nbranches under the sky.',
+  15: 'The darkest season,\nthe coldest reign,\nwhere shadows and\nblizzards come again.',
+  16: 'Crystalized moisture\non grass and tree,\nwhat morning chill\ncreates for you to see?',
+  17: 'I belong to the\nfrozen, faraway ends,\nwhere the icy gale\nnever bends.',
+  18: 'The turning of year,\nthe longest of nights,\na standstill of sun\nbeneath winter\'s lights.',
+  19: 'Like frozen feathers\non twig and bough,\nI am the ancient,\nfuzzy frost of now.',
+  20: 'A spear of frozen\ntears that grows,\nhanging from eaves\nas the cold wind blows.',
+  21: 'A distant, glittering\nnight-sky guide,\nshining forever while\nshadows hide.',
+  22: 'I dance in the heavens,\ngreen, violet and bright,\npainting the cold of the\nnorthern night.',
+  23: 'A festive ring of a\ntiny bell, a song in\nthe snow that horses\nknow well.',
+  24: 'The shadowy time of\nanticipation and grace,\njust before the dawn\nor a feast takes place.'
+};
+
 const DAY_CONTENT = {
   1: { title: 'First Frost', message: 'The winter sea freezes over, and the first cube cracks open to reveal a narrow fissure in the ice.', note: 'Sleepy sleepy bear, in his hat sometimes hes there' },
-  2: { title: 'Thin Ice', message: 'Pale blue ice shelves groan under pressure as you step onto the frozen edge of the crack.', note: 'December 2 · Frozen Shore' },
+  2: { title: 'Thin Ice', message: 'Pale blue ice shelves groan under pressure as you step onto the frozen edge of the crack.', note: 'Above the cage bays the red tree lies, where the tree stays below secret waits.' },
   3: { title: 'Drifting Snow', message: 'Wind-driven flurries sweep across the bay, half-hiding the dark split leading downward.', note: 'December 3 · Snow Drift' },
   4: { title: 'North Wind Chill', message: 'Sharp cold stings the air as you lower yourself past jagged walls of sea ice.', note: 'December 4 · Descent Begins' },
   5: { title: 'Glacier Shelf', message: 'Thick cobalt ledges step down into quiet shadow where surface wind fades.', note: 'December 5 · Upper Ledge' },
@@ -128,6 +161,107 @@ let pendingLockCube = null;
 let currentState = null;
 let isTransitioning = false;
 let lostBannerTimer = null;
+let riddleHideTimer = null;
+let riddleCleanupTimer = null;
+let hasPlayedEntryFlyer = false;
+
+function getActiveYellowDays() {
+  const yellow = [];
+  for (let day = 1; day <= 24; day++) {
+    const rec = dayStates[day];
+    if (rec.status === 'locked' && rec.windowDeadline) {
+      yellow.push(day);
+    }
+  }
+  return yellow;
+}
+
+function hideRiddleNow() {
+  if (riddleHideTimer) clearTimeout(riddleHideTimer);
+  if (riddleCleanupTimer) clearTimeout(riddleCleanupTimer);
+  riddleCard.classList.remove('show');
+  riddleCard.classList.add('fading');
+  riddleTimerFill.classList.remove('running');
+  riddleCleanupTimer = setTimeout(() => {
+    riddleCard.classList.remove('fading');
+  }, 760);
+}
+
+function showRiddleForDay(day) {
+  const riddle = DAY_RIDDLES[day] || 'A quiet frost lingers over the sea.';
+  riddleDayLabel.textContent = `DECEMBER ${day}`;
+  riddleText.textContent = riddle;
+
+  if (riddleHideTimer) clearTimeout(riddleHideTimer);
+  if (riddleCleanupTimer) clearTimeout(riddleCleanupTimer);
+
+  riddleCard.classList.remove('fading');
+  riddleCard.classList.remove('show');
+  riddleTimerFill.classList.remove('running');
+  riddleTimerFill.style.transform = 'scaleX(1)';
+  riddleCard.getBoundingClientRect();
+
+  riddleCard.classList.add('show');
+  requestAnimationFrame(() => {
+    riddleTimerFill.classList.add('running');
+  });
+
+  riddleHideTimer = setTimeout(() => {
+    hideRiddleNow();
+  }, 5000);
+}
+
+function launchMysteriousFlyerToCorner() {
+  if (getActiveYellowDays().length === 0) return;
+
+  const triggerRect = riddleTrigger.getBoundingClientRect();
+  const targetX = triggerRect.width ? Math.round(triggerRect.left + triggerRect.width / 2 - 14) : Math.round(window.innerWidth - 58);
+  const targetY = triggerRect.height ? Math.round(triggerRect.top + triggerRect.height / 2 - 14) : Math.round(window.innerHeight - 48);
+
+  const flyer = document.createElement('div');
+  flyer.className = 'mysterious-flyer';
+  flyer.style.setProperty('--fly-target-x', `${targetX}px`);
+  flyer.style.setProperty('--fly-target-y', `${targetY}px`);
+  flyer.innerHTML = `
+    <div class="mysterious-flyer-tail"></div>
+    <div class="mysterious-flyer-core"></div>
+  `;
+  document.body.appendChild(flyer);
+
+  requestAnimationFrame(() => {
+    flyer.classList.add('active');
+    requestAnimationFrame(() => {
+      flyer.classList.add('arrived');
+    });
+  });
+
+  setTimeout(() => {
+    riddleTrigger.classList.remove('landed');
+    riddleTrigger.getBoundingClientRect();
+    riddleTrigger.classList.add('landed');
+    flyer.remove();
+  }, 1580);
+}
+
+function syncRiddleTriggerVisibility() {
+  const yellowDays = getActiveYellowDays();
+  if (yellowDays.length > 0) {
+    riddleTrigger.classList.add('visible');
+  } else {
+    riddleTrigger.classList.remove('visible', 'landed');
+    hideRiddleNow();
+  }
+}
+
+riddleTrigger.addEventListener('click', () => {
+  const yellowDays = getActiveYellowDays();
+  if (yellowDays.length === 0) return;
+  showRiddleForDay(yellowDays[0]);
+});
+
+riddleCard.addEventListener('click', () => {
+  hideRiddleNow();
+});
 
 function updateSplitDistance() {
   if (window.innerWidth <= 900) {
@@ -320,6 +454,7 @@ function syncVisualStates(now = Date.now(), animateMiss = false) {
   document.documentElement.style.setProperty('--progress-ratio', String(doneCount / 24));
   document.documentElement.style.setProperty('--missed-ratio', String(missedCount / 24));
   progressDoneNum.textContent = String(doneCount).padStart(2, '0');
+  syncRiddleTriggerVisibility();
 }
 
 // Build 24 cubes & 24 bottom dots
@@ -412,6 +547,13 @@ startBtn.addEventListener('click', () => {
   brandFlyer.style.letterSpacing = '2.5px';
 
   hero.classList.remove('blurred');
+
+  if (!hasPlayedEntryFlyer) {
+    hasPlayedEntryFlyer = true;
+    setTimeout(() => {
+      launchMysteriousFlyerToCorner();
+    }, 380);
+  }
 
   setTimeout(() => {
     targetLogo.classList.remove('logo-hidden');
@@ -847,6 +989,9 @@ targetLogo.addEventListener('click', resetCalendarView);
 window.frostDev = {
   passwords: DAY_PASSWORDS,
   content: DAY_CONTENT,
+  riddles: DAY_RIDDLES,
+  triggerFlyer: launchMysteriousFlyerToCorner,
+  showRiddle: showRiddleForDay,
   setDayContent(day, patch) {
     DAY_CONTENT[day] = { ...getDayEntry(day), ...patch };
     if (currentState && currentState.day === day && currentState.contentEl) {
