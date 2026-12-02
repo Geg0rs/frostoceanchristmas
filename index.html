@@ -44,6 +44,30 @@
     <footer class="bottom-dots" id="bottomDots"></footer>
   </section>
 
+  <!-- Mysterious Riddle Trigger Icon (Bottom Right, Visible Only When a Yellow Day Is Ready) -->
+  <button
+    type="button"
+    class="riddle-trigger"
+    id="riddleTrigger"
+    aria-label="Reveal riddle for ready day"
+    title="A whisper waits in the frost..."
+  >
+    <span class="riddle-orbit" aria-hidden="true"></span>
+    <span class="riddle-core" aria-hidden="true">?</span>
+  </button>
+
+  <!-- Riddle Display Card (Auto-fades After 5 Seconds) -->
+  <div class="riddle-card" id="riddleCard" role="status" aria-live="polite">
+    <div class="riddle-header">
+      <span class="riddle-badge">FROST WHISPER</span>
+      <span class="riddle-day" id="riddleDayLabel">DECEMBER 1</span>
+    </div>
+    <p class="riddle-text" id="riddleText"></p>
+    <div class="riddle-timer-bar">
+      <div class="riddle-timer-fill" id="riddleTimerFill"></div>
+    </div>
+  </div>
+
   <div class="lost-banner" id="lostBanner" role="status" aria-live="polite">
     <div class="lost-banner-sub" id="lostBannerSub">DECEMBER</div>
     <div class="lost-banner-text">Too bad, you lost it</div>
