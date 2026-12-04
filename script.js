@@ -69,7 +69,7 @@ const DAY_CONTENT = {
   1: { title: 'First Frost', message: 'The winter sea freezes over, and the first cube cracks open to reveal a narrow fissure in the ice.', note: 'Sleepy sleepy bear, in his hat sometimes hes there' },
   2: { title: 'Thin Ice', message: 'Pale blue ice shelves groan under pressure as you step onto the frozen edge of the crack.', note: 'Above the cage bays the red tree lies, where the tree stays below secret waits.' },
   3: { title: 'Drifting Snow', message: 'Wind-driven flurries sweep across the bay, half-hiding the dark split leading downward.', note: 'Where she lays at night, there she dreams every time, up on a time theres a green pipe in the sky, where dreams wait for her every time.' },
-  4: { title: 'North Wind Chill', message: 'Sharp cold stings the air as you lower yourself past jagged walls of sea ice.', note: 'December 4 · Descent Begins' },
+  4: { title: 'North Wind Chill', message: 'Sharp cold stings the air as you lower yourself past jagged walls of sea ice.', note: 'The game of life, the move of night, but in every dark theres some light' },
   5: { title: 'Glacier Shelf', message: 'Thick cobalt ledges step down into quiet shadow where surface wind fades.', note: 'December 5 · Upper Ledge' },
   6: { title: 'Winter Flurry', message: 'Loose ice crystals sift down through the narrow gap like slow underwater snow.', note: 'December 6 · Falling Rime' },
   7: { title: 'Northern Drift', message: 'Deep currents hum beneath the ice floor as the crack narrows and twists.', note: 'December 7 · Sub-Ice Current' },
